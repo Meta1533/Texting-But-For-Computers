@@ -962,7 +962,6 @@ useEffect(() => {
       setGroups([]);
       setSelectedGroup(null);
       setGroupMembers([]);
-      setMessages([]);
       return;
     }
 

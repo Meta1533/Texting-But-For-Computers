@@ -1147,15 +1147,22 @@ useEffect(() => {
         return;
       }
 
-      const conversationMessages = (data || [])
-        .filter(
-          (msg) =>
-            (msg.user_id === user.id &&
-              msg.recipient_id ===
-                selectedContact.id) ||
-            (msg.user_id === selectedContact.id &&
-              msg.recipient_id === user.id)
-        )
+      const matchingMessages = (data || []).filter(
+  (msg) =>
+    (msg.user_id === user.id &&
+      msg.recipient_id === selectedContact.id) ||
+    (msg.user_id === selectedContact.id &&
+      msg.recipient_id === user.id)
+);
+
+console.log("MESSAGE DEBUG:", {
+  totalMessages: data?.length,
+  matchingMessages: matchingMessages.length,
+  newestMatchingMessage: matchingMessages.at(-1)?.created_at,
+  selectedContactId: selectedContact.id
+});
+
+const conversationMessages = matchingMessages
         .map((msg) => ({
           id: msg.id,
           text: msg.content,
